@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Put, Res } from '@ne
 import { UserServiceService } from './user-service.service';
 import { CreateUserServiceDto } from './dto/create-user-service.dto';
 import { Response } from 'express';
+import { ConsulService } from 'src/consul/consul.service';
 
 @Controller('user-service')
 export class UserServiceController {

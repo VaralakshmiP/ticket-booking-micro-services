@@ -1,0 +1,42 @@
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import Consul from 'consul';
+
+@Injectable()
+export class ConsulService implements OnModuleInit, OnModuleDestroy {
+    private consul: Consul;
+    constructor() {
+        this.consul = new Consul();
+    }
+    async onModuleInit(){
+        await this.registerService();
+    }
+
+    async onModuleDestroy() {
+        await this.deRegisterService();
+    }
+
+    getConsul(){
+        return this.consul;
+    }
+
+    async registerService() {
+        await this.consul.agent.service.register({
+            name: "NotificationService",
+            address: process.env.HOST_NAME,
+            port: parseInt(process.env.PORT as string),
+            check: {
+                name: 'NotificationService',
+                http: `http://${process.env.HOST_NAME}:${process.env.PORT}/health`,
+                interval: "10s",
+                timeout: "5s"
+            }
+        })
+    }
+
+    async deRegisterService(){
+        console.log('Deregistering service...');
+        await this.consul.agent.service.deregister("NotificationService");
+        console.log('Service Deregistered');
+    }
+
+}

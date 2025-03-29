@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { PaymentServiceModule } from './payment-service/payment-service.module';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { databaseConfig } from './config/payment.config';
+import { ConsulService } from './consule/consule.service';
 
 @Module({
   imports: [PaymentServiceModule,  SequelizeModule.forRoot({
@@ -12,6 +13,6 @@ import { databaseConfig } from './config/payment.config';
     synchronize: true
   })],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, ConsulService],
 })
 export class AppModule {}

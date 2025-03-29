@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { BookingServiceModule } from './booking-service/booking-service.module';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { databaseConfig } from './config/booking-service.config';
+import { ConsulService } from './consul/consul.service';
 
 @Module({
   
@@ -14,6 +15,6 @@ import { databaseConfig } from './config/booking-service.config';
   })],
 
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, ConsulService],
 })
 export class AppModule {}
