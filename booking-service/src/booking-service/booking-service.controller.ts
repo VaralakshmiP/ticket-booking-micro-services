@@ -1,14 +1,32 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Put } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Put,
+} from '@nestjs/common';
 import { BookingServiceService } from './booking-service.service';
 import { BookingServiceDto } from './dto/booking-service.dto';
+import { KafkaService } from 'src/kafka-service/kafka.service';
 
 @Controller('booking-service')
 export class BookingServiceController {
-  constructor(private readonly bookingService: BookingServiceService) {}
+  constructor(
+    private readonly bookingService: BookingServiceService,
+    private readonly kafkaService: KafkaService,
+  ) {}
 
   @Post()
   async create(@Body() booking: BookingServiceDto) {
-    return await this.bookingService.create(booking);
+    const result = await this.bookingService.create(booking);
+    await this.kafkaService.sendMessage(
+      'myBookings',
+      `Booking is done for user - ${booking.userId}`,
+    );
+    return result;
   }
 
   @Get()
