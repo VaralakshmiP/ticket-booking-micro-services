@@ -1,41 +1,38 @@
-import { IsNotEmpty } from "class-validator";
+import { IsNotEmpty } from 'class-validator';
 
 export class MovieServiceDto {
-    @IsNotEmpty()
-    id: string;
+  @IsNotEmpty()
+  title: string;
 
-    @IsNotEmpty()
-    title: string;
+  @IsNotEmpty()
+  description: string;
 
-    @IsNotEmpty()
-    description: string;
+  @IsNotEmpty()
+  duration: number; // in minutes
 
-    @IsNotEmpty()
-    duration: number; // in minutes
+  @IsNotEmpty()
+  gender: string[];
 
-    @IsNotEmpty()
-    gender: string[];
+  @IsNotEmpty()
+  language: string;
 
-    @IsNotEmpty()
-    language: string;
-
-    @IsNotEmpty()
-    showdetails: Showdetails[];
+  @IsNotEmpty()
+  showdetails: Showdetails[];
 }
 
 export class Showdetails {
-    @IsNotEmpty()
-    id: string;
+  @IsNotEmpty()
+  id: string;
 
-    @IsNotEmpty()
-    movieId: string;
+  @IsNotEmpty()
+  movieId: string;
 
-    @IsNotEmpty()
-    cinemaLocation: string;
+  @IsNotEmpty()
+  cinemaLocation: string;
 
-    @IsNotEmpty()
-    startTime: Date;
+  @IsNotEmpty()
+  startTime: Date;
 
-    @IsNotEmpty()
-    availableSeats: number;
+  @IsNotEmpty()
+  availableSeats: number;
 }
