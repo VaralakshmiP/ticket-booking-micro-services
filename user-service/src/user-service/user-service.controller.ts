@@ -1,6 +1,21 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Put, Res } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Put,
+  Res,
+  Headers,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UserServiceService } from './user-service.service';
-import { CreateUserServiceDto } from './dto/create-user-service.dto';
+import {
+  CreateUserServiceDto,
+  LoginUserDto,
+} from './dto/create-user-service.dto';
 import { Response } from 'express';
 import { ConsulService } from 'src/consul/consul.service';
 
@@ -21,10 +36,10 @@ export class UserServiceController {
   @Get(':id')
   async findOne(@Param('id') id: string, @Res() res: Response) {
     const user = await this.userService.findOne(id.toString());
-        if (user == null) {
-            res.status(404).send({ message: `User: ${id} does not exists` });
-        }
-        return res.status(200).send(user);
+    if (user == null) {
+      res.status(404).send({ message: `User: ${id} does not exists` });
+    }
+    return res.status(200).send(user);
   }
 
   @Put(':id')
@@ -35,5 +50,18 @@ export class UserServiceController {
   @Delete(':id')
   async remove(@Param('id') id: string) {
     return await this.userService.remove(id.toString());
+  }
+
+  @Post('/auth/login')
+  async login(@Body() body: LoginUserDto) {
+    const res = this.userService.loginUser(body);
+    if (res === null) {
+      return new UnauthorizedException('Invalid Credentials');
+    } else return res;
+  }
+
+  @Post('auth/isAuthenticated')
+  async isAuthenticated(@Headers('Authorization') header: any) {
+    return await this.userService.verifyToken(header);
   }
 }
